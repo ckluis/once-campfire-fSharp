@@ -243,26 +243,28 @@ def hero(d, cl, f):
         head = 'Campfire, in F#.'
     else:
         if latest >= 1.005:
-            head = 'F# just passed Rust.'
+            head = 'F# passed the Rust it came from.'
         elif latest >= 0.995:
             head = 'F# caught Rust.'
         else:
             head = 'F# is hunting Rust.'
         live = ('Basecamp&#39;s chat app, ported to F# so it can&#39;t be told apart from the Rails original or the Rust port. '
-                'Latest run: <strong>%.2f&times;</strong> Rust&#39;s throughput, <strong>%+.1f%%</strong> since tuning began.' % (latest, cl['gain']))
+                'It ended at <strong>%.2f&times;</strong> the throughput of the Rust version it was translated from, <strong>%+.1f%%</strong> since tuning began. '
+                'Basecamp&#39;s Rust has since added full-page caching and leads again: '
+                '<a href="https://ckluis.github.io/experiments/rewrites/">compare them all</a>.' % (latest, cl['gain']))
     pts = cl.get('points') or []
     last_t = pts[-1]['time'].astimezone(EDT).strftime('%a %-d %b, %H:%M EDT') if pts else ''
     tiles = ''
     if latest is not None:
         tiles = ''.join('<div class="ht">%s<span>%s</span></div>' % (a, b) for a, b in [
-            (counter(latest, 2, '×'), 'of Rust, latest run'),
+            (counter(latest, 2, '×'), 'of that Rust, final run'),
             (counter(cl['gain'], 1, '%', '+' if cl['gain'] >= 0 else ''), 'since tuning began'),
             (counter(cl['changes'], 0, ''), 'code change%s to get here' % ('' if cl['changes'] == 1 else 's')),
-            (counter(abs(cl['to_go']), 0, '%'), 'to go to match Rust' if cl['to_go'] > 0 else 'ahead of Rust')
+            (counter(abs(cl['to_go']), 0, '%'), 'to go to match Rust' if cl['to_go'] > 0 else 'ahead of that Rust')
             if abs(cl['to_go']) >= 0.5 else ('<span class="num-big"><b>Level</b></span>', 'with Rust, latest run'),
         ])
     return ('<section class="hero" id="top" aria-labelledby="hero-h"><div class="glow" aria-hidden="true"></div><div class="wrap">'
-            '<p class="kicker hero-in">Basecamp&#39;s ONCE Campfire &middot; ported to F# &middot; Phase 7, live</p>'
+            '<p class="kicker hero-in">Basecamp&#39;s ONCE Campfire &middot; ported to F# &middot; October 2026</p>'
             '<h1 id="hero-h" class="hero-in">%s</h1><p class="lede hero-in">%s</p>'
             '<div class="htiles hero-in">%s</div>'
             '<figure class="climb hero-in" id="climb" aria-labelledby="climb-cap">%s'
@@ -1224,7 +1226,7 @@ def build():
         '<code>bench/results/</code> (the climb is <code>phase7-log.jsonl</code>), the git history of <code>port</code>, and the workflow scripts in '
         '<a href="%s">site/workflows/</a>. Tokens and prompts: the session transcripts, via <code>site/collect_tokens.py</code>. %s</p>'
         '<p>Written by %s with Claude. Campfire, the Rust port, its parity harness and vectors are &copy; 37signals, LLC, MIT. '
-        'Generated from <code>site/data.json</code> and the Phase 7 log by <code>site/build.py</code>.</p></div></footer>'
+        'Generated from <code>site/data.json</code> and the Phase 7 log by <code>site/build.py</code>.</p><p><a href="https://ckluis.github.io/experiments/">&larr; More experiments</a> &middot; <a href="https://ckluis.github.io/experiments/rewrites/">Compare the rewrites</a></p></div></footer>'
         % (e(src('plans/fsharp-port.md')), e(src('AGENTS.md')), e(src('README.md')), e(src('site/workflows/')), e(m['timezone_note']), e(m['author'])),
         '<div class="panels">%s</div>' % ''.join(panels),
     ])
